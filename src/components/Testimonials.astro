@@ -1,0 +1,56 @@
+---
+const testimonials = [
+  {
+    quote: "Wallbox und PV-Anlage in einer Woche installiert. Sven hat alles koordiniert — Netzbetreiber, Förderantrag, Montage. Wir mussten uns um nichts kümmern.",
+    name: "Familie Schneider",
+    detail: "Wallbox + Photovoltaik, Ludwigshafen",
+    stars: 5,
+  },
+  {
+    quote: "Kompetent, pünktlich, saubere Arbeit. Unser Smart Home läuft seit einem Jahr ohne ein einziges Problem. Endlich ein Elektriker, dem man vertraut.",
+    name: "Marco K.",
+    detail: "Smart Home Nachrüstung, Mannheim",
+    stars: 5,
+  },
+  {
+    quote: "Drei Angebote eingeholt — ET-Elektrotechnik war nicht der billigste, aber der einzige mit Festpreis und klarem Zeitplan. Am Ende sogar günstiger als die anderen.",
+    name: "Thomas & Petra W.",
+    detail: "Komplettsanierung Elektrik + PV, Frankenthal",
+    stars: 5,
+  },
+];
+
+const starSvg = `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>`;
+---
+
+<section id="kundenstimmen" class="bg-bg-light py-16 md:py-28">
+  <div class="max-w-[1120px] mx-auto px-6">
+    <div class="reveal text-center mb-14">
+      <div class="flex items-center justify-center gap-3 mb-5">
+        <span class="text-[28px] md:text-[36px] font-bold text-text-primary">4.9</span>
+        <div class="flex flex-col items-start">
+          <div class="flex text-brand-yellow" set:html={starSvg.repeat(5)} />
+          <span class="text-sm text-text-secondary">auf Google</span>
+        </div>
+      </div>
+      <h2 class="text-[22px] md:text-[28px] font-bold text-text-primary leading-snug">
+        Was unsere Kunden sagen
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {testimonials.map((t, i) => (
+        <div class={`reveal reveal-delay-${i + 1} bg-bg-white rounded-2xl p-9 shadow-sm flex flex-col gap-5`}>
+          <div class="flex text-brand-yellow" set:html={starSvg.repeat(t.stars)} />
+          <blockquote class="text-[16px] md:text-[18px] text-text-secondary leading-relaxed flex-1">
+            "{t.quote}"
+          </blockquote>
+          <div class="border-t border-gray-100 pt-5">
+            <div class="font-semibold text-text-primary">{t.name}</div>
+            <div class="text-sm text-text-secondary mt-0.5">{t.detail}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

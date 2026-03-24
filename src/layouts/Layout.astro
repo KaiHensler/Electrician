@@ -1,0 +1,37 @@
+---
+---
+<html lang="de" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wallbox, Photovoltaik & Smart Home in Ludwigshafen — ET-Elektrotechnik</title>
+    <meta name="description" content="Machen Sie Ihr Zuhause zukunftssicher: Wallbox-Installation, Photovoltaik-Anlagen und Smart-Home-Systeme vom Meisterbetrieb in Ludwigshafen. Kostenlose Beratung vor Ort." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style is:global>
+      @import "../styles/global.css";
+    </style>
+  </head>
+  <body class="font-sans text-text-primary antialiased pb-20 md:pb-0">
+    <slot />
+
+    <script>
+      // Scroll-reveal IntersectionObserver
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+    </script>
+  </body>
+</html>

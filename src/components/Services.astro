@@ -1,0 +1,89 @@
+---
+import { Icon } from "astro-icon/components";
+
+const coreServices = [
+  {
+    icon: "mdi:solar-panel",
+    image: "/images/solar-panels.jpeg",
+    imageAlt: "Photovoltaik-Anlage auf einem Hausdach",
+    title: "Photovoltaik",
+    subtitle: "Eigener Strom vom Dach",
+    text: "Produzieren Sie Ihren eigenen Strom und senken Sie Ihre Energiekosten um bis zu 70 %. Wir planen, montieren und nehmen Ihre PV-Anlage in Betrieb — inklusive Speicherlösung und Förderberatung.",
+    highlight: "Amortisation oft schon nach 7–9 Jahren",
+  },
+  {
+    icon: "mdi:ev-station",
+    image: "/images/wallbox.jpg",
+    imageAlt: "Wallbox-Installation in einer Garage",
+    title: "Wallbox & E-Mobilität",
+    subtitle: "Zuhause laden, nie wieder Ladesäule suchen",
+    text: "Laden Sie Ihr E-Auto über Nacht — günstiger als jede Tankfüllung. Wir installieren Ihre Wallbox an einem Tag, melden sie beim Netzbetreiber an und verbinden sie auf Wunsch direkt mit Ihrer Solaranlage.",
+    highlight: "Installation in der Regel an einem Tag",
+  },
+  {
+    icon: "mdi:home-automation",
+    image: "/images/smarthome.jpg",
+    imageAlt: "Smart Home Steuerung per App",
+    title: "Smart Home",
+    subtitle: "Ihr Zuhause denkt mit",
+    text: "Licht, Heizung, Rollläden, Ladestation — alles per App oder Sprachbefehl. Wir verwandeln Ihr Zuhause in ein intelligentes System, das Energie spart und den Alltag vereinfacht. Auch im Bestand nachrüstbar.",
+    highlight: "Bis zu 30 % weniger Heizkosten durch Automation",
+  },
+];
+---
+
+<section id="leistungen" class="bg-bg-light py-16 md:py-28">
+  <div class="max-w-[1120px] mx-auto px-6">
+    <h2 class="reveal text-[22px] md:text-[28px] font-bold text-text-primary leading-snug text-center mb-3">
+      Drei Lösungen, ein Meisterbetrieb
+    </h2>
+    <p class="reveal text-[16px] md:text-[18px] text-text-secondary leading-relaxed text-center max-w-[640px] mx-auto mb-14">
+      Einzeln stark — zusammen unschlagbar. Als einziger Ansprechpartner stimmen wir alles aufeinander ab, damit Ihr Zuhause als System funktioniert.
+    </p>
+
+    <!-- Core services -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+      {coreServices.map((service, i) => (
+        <div class={`reveal reveal-delay-${i + 1} relative bg-bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all border-l-4 border-brand-blue hover:border-brand-yellow flex flex-col gap-5`}>
+          <div class="h-48 overflow-hidden">
+            <img src={service.image} alt={service.imageAlt} class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="px-9 pb-9 flex flex-col gap-5 flex-1">
+          <h3 class="text-[16px] md:text-[18px] font-semibold text-text-primary">{service.title}</h3>
+          <p class="text-sm font-medium text-brand-blue -mt-2">{service.subtitle}</p>
+          <p class="text-[16px] md:text-[18px] text-text-secondary leading-relaxed flex-1">{service.text}</p>
+          <div class="flex items-center gap-2 bg-success/10 text-success text-sm font-medium px-3 py-2.5 rounded-lg mt-auto">
+            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            {service.highlight}
+          </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bundle CTA card -->
+    <div class="reveal bg-brand-blue rounded-2xl p-9 md:p-12 text-white">
+      <div class="flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
+        <div class="flex-1">
+          <span class="inline-block bg-brand-yellow text-text-primary text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-5">
+            Am beliebtesten
+          </span>
+          <h3 class="text-[20px] md:text-[24px] font-bold leading-snug mb-4">
+            Das Komplettpaket: PV + Wallbox + Smart Home
+          </h3>
+          <p class="text-white/80 text-[16px] md:text-[18px] leading-relaxed">
+            Ihr Dach produziert Strom. Ihre Wallbox lädt Ihr Auto damit. Ihr Smart Home optimiert den Verbrauch automatisch. Alles geplant, installiert und aufeinander abgestimmt — in einem Projekt, von einem Team.
+          </p>
+        </div>
+        <div class="flex-shrink-0">
+          <a
+            href="#kontakt"
+            class="cta-pulse inline-block bg-brand-yellow text-text-primary font-semibold uppercase tracking-wide px-8 py-4 rounded-lg hover:bg-brand-yellow-dark transition-colors whitespace-nowrap"
+          >
+            Komplettpaket anfragen
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

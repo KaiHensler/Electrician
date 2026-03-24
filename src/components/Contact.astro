@@ -1,0 +1,156 @@
+---
+import { Icon } from "astro-icon/components";
+
+const topics = [
+  "Komplettpaket (PV + Wallbox + Smart Home)",
+  "Photovoltaik",
+  "Wallbox & E-Mobilität",
+  "Smart Home",
+  "Sonstiges / Bin mir noch unsicher",
+];
+---
+
+<section id="kontakt" class="bg-bg-white py-16 md:py-28">
+  <div class="max-w-[1120px] mx-auto px-6">
+    <h2 class="reveal text-[26px] md:text-[32px] font-bold text-text-primary leading-snug text-center mb-14">
+      Bereit für ein zukunftssicheres Zuhause?
+    </h2>
+
+    <div class="flex flex-col md:flex-row gap-12 md:gap-20">
+      <!-- Right side motivation text (shown first on mobile) -->
+      <div class="md:w-[50%] md:order-2 flex flex-col gap-8">
+        <div class="reveal bg-brand-blue-light rounded-2xl p-8">
+          <h3 class="text-[18px] md:text-[20px] font-semibold text-text-primary">
+            Persönlicher Rückruf innerhalb von 2 Werktagen
+          </h3>
+          <p class="text-[16px] md:text-[18px] text-text-secondary leading-relaxed mt-4">
+            Erzählen Sie uns kurz von Ihrem Vorhaben. Wir rufen Sie zurück, beantworten Ihre Fragen und vereinbaren — wenn Sie möchten — einen kostenlosen Beratungstermin bei Ihnen vor Ort.
+          </p>
+        </div>
+
+        <div class="reveal reveal-delay-1 flex flex-col gap-5">
+          <a href="tel:06214549286" class="flex items-center gap-3 text-text-secondary hover:text-brand-blue transition-colors">
+            <Icon name="mdi:phone" class="w-5 h-5 text-brand-blue flex-shrink-0" />
+            <span class="text-[16px] md:text-[18px]">0621/4549286</span>
+          </a>
+          <a href="mailto:info@etelektro.de" class="flex items-center gap-3 text-text-secondary hover:text-brand-blue transition-colors">
+            <Icon name="mdi:email" class="w-5 h-5 text-brand-blue flex-shrink-0" />
+            <span class="text-[16px] md:text-[18px]">info@etelektro.de</span>
+          </a>
+          <div class="flex items-center gap-3 text-text-secondary">
+            <Icon name="mdi:map-marker" class="w-5 h-5 text-brand-blue flex-shrink-0" />
+            <span class="text-[16px] md:text-[18px]">Donnersbergweg 1, 67059 Ludwigshafen am Rhein</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Left side form -->
+      <div class="md:w-[50%] md:order-1">
+        <div class="reveal bg-bg-white p-8 md:p-10 rounded-2xl shadow-lg border-t-4 border-brand-yellow">
+          <!-- Social proof above form -->
+          <div class="flex flex-wrap items-center gap-4 mb-8 pb-6 border-b border-gray-100">
+            <div class="flex items-center gap-2 text-sm text-text-secondary">
+              <Icon name="mdi:check-decagram" class="w-5 h-5 text-brand-blue" />
+              <span class="font-medium">200+ Projekte abgeschlossen</span>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-text-secondary">
+              <span class="font-medium">4.9 / 5.0</span>
+              <div class="flex text-brand-yellow">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <span class="text-xs text-text-secondary">auf Google</span>
+            </div>
+          </div>
+
+          <!-- Form wrapper -->
+          <div id="form-wrapper">
+            <form id="contact-form" class="space-y-5" novalidate>
+              <div>
+                <label for="name" class="text-sm font-medium text-text-primary mb-1.5 block">Ihr Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  class="bg-bg-light border border-gray-200 rounded-lg px-4 py-3.5 w-full focus:outline-none focus:ring-2 focus:ring-brand-blue"
+                />
+              </div>
+
+              <div>
+                <label for="telefon" class="text-sm font-medium text-text-primary mb-1.5 block">Telefonnummer</label>
+                <input
+                  type="tel"
+                  id="telefon"
+                  name="telefon"
+                  required
+                  class="bg-bg-light border border-gray-200 rounded-lg px-4 py-3.5 w-full focus:outline-none focus:ring-2 focus:ring-brand-blue"
+                />
+                <p class="text-xs text-text-secondary mt-1.5">Wir rufen Sie an — kein Spam, versprochen.</p>
+              </div>
+
+              <div>
+                <label for="thema" class="text-sm font-medium text-text-primary mb-1.5 block">Worum geht es?</label>
+                <select
+                  id="thema"
+                  name="thema"
+                  class="bg-bg-light border border-gray-200 rounded-lg px-4 py-3.5 w-full focus:outline-none focus:ring-2 focus:ring-brand-blue"
+                >
+                  <option value="" disabled selected>Bitte wählen…</option>
+                  {topics.map((topic) => (
+                    <option value={topic}>{topic}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label for="nachricht" class="text-sm font-medium text-text-primary mb-1.5 block">Ihre Nachricht (optional)</label>
+                <textarea
+                  id="nachricht"
+                  name="nachricht"
+                  rows={3}
+                  class="bg-bg-light border border-gray-200 rounded-lg px-4 py-3.5 w-full focus:outline-none focus:ring-2 focus:ring-brand-blue resize-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="cta-pulse bg-brand-yellow text-text-primary font-semibold uppercase tracking-wide px-8 py-4 rounded-lg hover:bg-brand-yellow-dark transition-colors w-full mt-2"
+              >
+                Kostenlosen Rückruf anfordern
+              </button>
+
+              <p class="text-xs text-text-secondary text-center pt-1">
+                Ihre Daten werden nur zur Bearbeitung Ihrer Anfrage verwendet.
+              </p>
+            </form>
+          </div>
+
+          <!-- Success message (hidden by default) -->
+          <div id="success-message" class="hidden flex flex-col items-center text-center gap-4 py-8">
+            <Icon name="mdi:check-circle" class="w-16 h-16 text-success" />
+            <h3 class="text-[20px] font-semibold text-text-primary">Ihre Anfrage ist bei uns eingegangen!</h3>
+            <p class="text-[16px] md:text-[18px] text-text-secondary leading-relaxed">
+              Wir melden uns innerhalb von 2 Werktagen persönlich bei Ihnen. In der Zwischenzeit: Lehnen Sie sich zurück — den Rest übernehmen wir.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("contact-form");
+  const formWrapper = document.getElementById("form-wrapper");
+  const successMsg = document.getElementById("success-message");
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    formWrapper?.classList.add("hidden");
+    successMsg?.classList.remove("hidden");
+  });
+</script>

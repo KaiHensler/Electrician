@@ -1,0 +1,56 @@
+---
+const steps = [
+  {
+    number: "1",
+    title: "30-Sekunden-Anfrage",
+    text: "Sagen Sie uns, was Sie vorhaben — Wallbox, PV-Anlage, Smart Home oder alles zusammen. Wir melden uns innerhalb von 2 Werktagen persönlich bei Ihnen.",
+  },
+  {
+    number: "2",
+    title: "Beratung bei Ihnen vor Ort",
+    text: "Wir kommen zu Ihnen, analysieren die Gegebenheiten und zeigen Ihnen, was möglich ist. Sie erhalten ein transparentes Festpreisangebot — kostenlos und ohne Verpflichtung.",
+  },
+  {
+    number: "3",
+    title: "Installation durch Meisterhand",
+    text: "Fester Termin, fester Preis, fester Ansprechpartner. Wir setzen Ihr Projekt um und kümmern uns um alle Anmeldungen und Formalitäten. Sie lehnen sich zurück.",
+  },
+];
+---
+
+<section id="ablauf" class="bg-bg-white py-16 md:py-28">
+  <div class="max-w-[1120px] mx-auto px-6">
+    <h2 class="reveal text-[22px] md:text-[28px] font-bold text-text-primary leading-snug text-center mb-14">
+      In 3 Schritten zum zukunftssicheren Zuhause
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
+      {steps.map((step, i) => (
+        <div class={`reveal reveal-delay-${i + 1} relative flex flex-col gap-5`}>
+          {/* Step circle with connector */}
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-brand-blue text-white flex items-center justify-center font-bold text-base flex-shrink-0">
+              {step.number}
+            </div>
+            {/* Dashed connector on desktop (not on last step) */}
+            {i < steps.length - 1 && (
+              <div class="hidden md:block flex-1 border-t-2 border-dashed border-brand-blue/30"></div>
+            )}
+          </div>
+          <h3 class="text-[16px] md:text-[18px] font-semibold text-text-primary">{step.title}</h3>
+          <p class="text-[16px] md:text-[18px] text-text-secondary leading-relaxed">{step.text}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="reveal text-center mt-14">
+      <a
+        href="#kontakt"
+        class="inline-flex items-center gap-2 text-brand-blue font-semibold hover:text-brand-blue-dark transition-colors"
+      >
+        Jetzt Anfrage starten — dauert 30 Sekunden
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+      </a>
+    </div>
+  </div>
+</section>

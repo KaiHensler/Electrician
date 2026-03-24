@@ -1,0 +1,62 @@
+---
+const faqs = [
+  {
+    q: "Lohnt sich eine PV-Anlage bei meinem Dach überhaupt?",
+    a: "In 90 % der Fälle: ja. Beim kostenlosen Vor-Ort-Check prüfen wir Dachausrichtung, Verschattung und Ihren Stromverbrauch. Sie erhalten eine ehrliche Einschätzung mit konkreter Amortisationsrechnung — kein Verkaufsgespräch.",
+  },
+  {
+    q: "Kann ich Wallbox, PV und Smart Home in einem Projekt kombinieren?",
+    a: "Genau das ist unsere Stärke. Alles aus einer Hand bedeutet: eine Planung, ein Ansprechpartner, ein Termin. Die Systeme werden aufeinander abgestimmt, sodass Ihre Wallbox z. B. bevorzugt Solarstrom nutzt. Das spart Ihnen Zeit, Nerven und Geld.",
+  },
+  {
+    q: "Was kostet das Ganze?",
+    a: "Das hängt von Ihrem Projekt ab. Eine Wallbox-Installation beginnt ab ca. 1.500 €, eine PV-Anlage ab ca. 10.000 €. Wir arbeiten immer mit Festpreisangeboten — keine versteckten Kosten, keine Nachforderungen. Beim Vor-Ort-Termin erhalten Sie ein verbindliches Angebot.",
+  },
+  {
+    q: "Wie lange dauert die Installation?",
+    a: "Eine Wallbox installieren wir in der Regel an einem Tag. Eine PV-Anlage in 2–3 Tagen. Komplettlösungen mit Smart Home in 3–5 Tagen. Den genauen Zeitplan besprechen wir beim Beratungstermin.",
+  },
+  {
+    q: "Kümmert ihr euch auch um Genehmigungen und Förderanträge?",
+    a: "Ja, komplett. Wir übernehmen die Anmeldung beim Netzbetreiber, die Registrierung im Marktstammdatenregister und beraten Sie zu aktuellen Förderprogrammen (KfW, BAFA, kommunale Zuschüsse). Sie unterschreiben — wir erledigen den Rest.",
+  },
+  {
+    q: "Ich habe ein älteres Haus. Geht das trotzdem?",
+    a: "Ja. Ob Altbau oder Neubau — wir prüfen Ihren Zählerschrank und die bestehende Installation. Falls eine Modernisierung nötig ist, sagen wir Ihnen das offen und rechnen es direkt ins Angebot ein. Keine Überraschungen.",
+  },
+];
+---
+
+<section class="bg-bg-light py-16 md:py-28">
+  <div class="max-w-[780px] mx-auto px-6">
+    <h2 class="reveal text-[22px] md:text-[28px] font-bold text-text-primary leading-snug text-center mb-14">
+      Häufige Fragen — ehrlich beantwortet
+    </h2>
+
+    <div class="flex flex-col gap-4">
+      {faqs.map((faq, i) => (
+        <details class={`reveal ${i < 3 ? `reveal-delay-${i + 1}` : ''} group bg-bg-white rounded-xl`}>
+          <summary class="flex items-center justify-between gap-4 cursor-pointer px-6 py-5 text-[16px] md:text-[18px] font-semibold text-text-primary list-none [&::-webkit-details-marker]:hidden">
+            <span>{faq.q}</span>
+            <svg class="w-5 h-5 text-text-secondary flex-shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+          </summary>
+          <div class="px-6 pb-6 text-[16px] md:text-[18px] text-text-secondary leading-relaxed">
+            {faq.a}
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <div class="reveal text-center mt-14">
+      <p class="text-[16px] md:text-[18px] text-text-secondary mb-5">
+        Noch Fragen? Wir beantworten sie persönlich.
+      </p>
+      <a
+        href="#kontakt"
+        class="inline-block bg-brand-yellow text-text-primary font-semibold uppercase tracking-wide px-8 py-4 rounded-lg hover:bg-brand-yellow-dark transition-colors"
+      >
+        Kostenlose Beratung anfragen
+      </a>
+    </div>
+  </div>
+</section>

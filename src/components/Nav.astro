@@ -1,0 +1,79 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<header id="main-nav" class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm border-b border-gray-100 transition-shadow">
+  <div class="max-w-[1120px] mx-auto px-6 flex items-center justify-between h-16">
+    <!-- Logo as home link -->
+    <a href="#" class="font-bold text-text-primary text-lg hover:opacity-80 transition-opacity">
+      <span class="text-brand-blue font-bold">ET</span><span class="font-normal">-Elektrotechnik</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="#leistungen" class="text-text-secondary hover:text-text-primary transition-colors text-sm font-medium">Lösungen</a>
+      <a href="#kundenstimmen" class="text-text-secondary hover:text-text-primary transition-colors text-sm font-medium">Kundenstimmen</a>
+      <a href="#ablauf" class="text-text-secondary hover:text-text-primary transition-colors text-sm font-medium">So funktioniert's</a>
+      <a href="#kontakt" class="bg-brand-blue text-white font-semibold px-5 py-2 rounded-lg hover:bg-brand-blue-dark transition-colors text-sm">Kostenlose Beratung</a>
+    </nav>
+
+    <!-- Mobile hamburger -->
+    <button id="menu-btn" class="md:hidden p-2 text-text-primary" aria-label="Menü öffnen">
+      <Icon name="mdi:menu" class="w-6 h-6" />
+    </button>
+  </div>
+</header>
+
+<!-- Mobile menu overlay -->
+<div id="mobile-menu" class="fixed inset-0 z-50 pointer-events-none">
+  <div id="mobile-menu-backdrop" class="absolute inset-0 bg-black/0 transition-colors duration-300"></div>
+  <div id="mobile-menu-panel" class="absolute inset-y-0 right-0 w-full bg-white flex flex-col items-center justify-center gap-8 translate-x-full transition-transform duration-300 ease-in-out">
+    <button id="menu-close" class="absolute top-4 right-6 p-2 text-text-primary" aria-label="Menü schließen">
+      <Icon name="mdi:close" class="w-7 h-7" />
+    </button>
+    <a href="#leistungen" class="mobile-nav-link text-2xl font-medium text-text-primary hover:text-brand-blue transition-colors">Lösungen</a>
+    <a href="#kundenstimmen" class="mobile-nav-link text-2xl font-medium text-text-primary hover:text-brand-blue transition-colors">Kundenstimmen</a>
+    <a href="#ablauf" class="mobile-nav-link text-2xl font-medium text-text-primary hover:text-brand-blue transition-colors">So funktioniert's</a>
+    <a href="#kontakt" class="mobile-nav-link text-2xl font-semibold text-brand-blue hover:text-brand-blue-dark transition-colors">Kostenlose Beratung</a>
+  </div>
+</div>
+
+<script>
+  const menuBtn = document.getElementById("menu-btn");
+  const closeBtn = document.getElementById("menu-close");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const backdrop = document.getElementById("mobile-menu-backdrop");
+  const panel = document.getElementById("mobile-menu-panel");
+
+  function openMenu() {
+    mobileMenu?.classList.remove("pointer-events-none");
+    panel?.classList.remove("translate-x-full");
+    panel?.classList.add("translate-x-0");
+    backdrop?.classList.remove("bg-black/0");
+    backdrop?.classList.add("bg-black/40");
+  }
+  function closeMenu() {
+    panel?.classList.remove("translate-x-0");
+    panel?.classList.add("translate-x-full");
+    backdrop?.classList.remove("bg-black/40");
+    backdrop?.classList.add("bg-black/0");
+    setTimeout(() => mobileMenu?.classList.add("pointer-events-none"), 300);
+  }
+
+  menuBtn?.addEventListener("click", openMenu);
+  closeBtn?.addEventListener("click", closeMenu);
+  backdrop?.addEventListener("click", closeMenu);
+  mobileMenu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  // Shadow on scroll
+  const nav = document.getElementById("main-nav");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 0) {
+      nav?.classList.add("shadow-sm");
+    } else {
+      nav?.classList.remove("shadow-sm");
+    }
+  });
+</script>
