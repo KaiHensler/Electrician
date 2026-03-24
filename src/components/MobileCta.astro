@@ -2,7 +2,7 @@
 import { Icon } from "astro-icon/components";
 ---
 
-<div id="mobile-cta" class="md:hidden fixed bottom-0 left-0 right-0 z-40 p-4 bg-white border-t border-gray-200 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] transition-transform duration-300">
+<div id="mobile-cta" class="md:hidden fixed bottom-0 left-0 right-0 z-40 p-4 bg-white border-t border-gray-200 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] transition-transform duration-300 translate-y-full">
   <div class="flex gap-2">
     <a
       href="#kontakt"
@@ -24,6 +24,24 @@ import { Icon } from "astro-icon/components";
 <script>
   const mobileCta = document.getElementById("mobile-cta");
   const kontaktSection = document.getElementById("kontakt");
+
+  const heroSection = document.querySelector("section");
+
+  if (mobileCta && heroSection) {
+    const heroObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            mobileCta.classList.add("translate-y-full");
+          } else {
+            mobileCta.classList.remove("translate-y-full");
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    heroObserver.observe(heroSection);
+  }
 
   if (mobileCta && kontaktSection) {
     const ctaObserver = new IntersectionObserver(
